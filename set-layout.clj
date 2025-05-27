@@ -59,12 +59,15 @@
       (sway-output (get-name (:vert models)) "transform 90 anticlockwise")
       (doseq [conf [vert-layout wide-layout laptop-layout]]
         (println "handling " conf)
-        (sway-output (-> conf :model get-name)
-                     (str/join ["pos " (-> conf :left num-to-arg) " " (-> conf :top num-to-arg) " "
-                                "res " (-> conf :res-x num-to-arg) "x" (-> conf :res-y num-to-arg) " "
-                                "scale " (-> conf :scale str)]))))
+        (if (:disabled conf)
+          (sway-output (-> conf :model get-name) "disable")
+          (sway-output (-> conf :model get-name)
+                       (str/join ["pos " (-> conf :left num-to-arg) " " (-> conf :top num-to-arg) " "
+                                  "res " (-> conf :res-x num-to-arg) "x" (-> conf :res-y num-to-arg) " "
+                                  "scale " (-> conf :scale str)])))))
     (do
       (println "Not on home desk setup -- resetting scale and position of laptopoop")
+      (sway-output (:laptop models) "enable")
       (sway-output (:laptop models)
                    (str/join ["pos 0 0 "
                               "res "
