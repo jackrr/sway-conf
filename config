@@ -15,7 +15,11 @@ set $term foot
 
 set $browser firefox
 
-set $editor emacs
+set $editor "emacsclient -c --alternate-editor=''"
+
+# 60 minutes, turn off screen after another 2min
+set $lock_timeout 300
+set $screen_timeout 60
 
 # Your preferred application launcher
 # Note: pass the final command to swaymsg so that the resulting window can be opened
@@ -124,6 +128,10 @@ output * bg "$(~/bin/shuff-bg)" fill
     # We just use 1-10 as the default.
 
 # TODO: add bindings for sending workspaces to sway config
+		bindsym $mod+Ctrl+Up move workspace to output up
+		bindsym $mod+Ctrl+Down move workspace to output down
+		bindsym $mod+Ctrl+Left move workspace to output left
+		bindsym $mod+Ctrl+Right move workspace to output right
 # bindsym $binding move workspace to output left
 # bindsym $binding move workspace to output right
 # bindsym $binding move workspace to output up...
