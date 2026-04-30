@@ -13,11 +13,11 @@ set $mod Mod4
 # Recommends: foot
 set $term foot
 
-set $browser firefox
+set $browser brave-browser
 
-set $editor "emacsclient -c --alternate-editor=''"
+set $editor "emacsclient -c -n --alternate-editor=''"
 
-# 60 minutes, turn off screen after another 2min
+# 60 minutes, turn off screen after another 60s
 set $lock_timeout 300
 set $screen_timeout 60
 
@@ -36,6 +36,10 @@ set $menu $rofi_cmd -show combi -combi-modes drun#run -modes combi
 exec_always ~/.config/sway/set-layout.clj
 
 output * bg "$(~/bin/shuff-bg)" fill
+
+# not available in 0.6.9
+bindsym Shift+Space exec handy --toggle-transcription
+# bindsym Shift+Space exec pkill -USR2 Handy
 
 ### Input configuration
 #
@@ -100,7 +104,9 @@ output * bg "$(~/bin/shuff-bg)" fill
 # Workspaces:
 #
     # Switch to lru workspace
-    bindsym $mod+Tab workspace back_and_forth
+    # Tap = workspace back_and_forth, hold = window switcher
+    bindsym --no-repeat $mod+Tab exec ~/.config/sway/scripts/tab-hold.sh press
+    bindsym --release $mod+Tab exec ~/.config/sway/scripts/tab-hold.sh release
 
     # Switch to workspace
     bindsym $mod+1 workspace number 1
